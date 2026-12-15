@@ -4,10 +4,8 @@ info:
   version: 0.0.0
   summary: "Inventory service: stock locations, stock levels, material reservations, material issuing and stock movements."
   description: |
-    Contract for `service-inventory`. Only the operational endpoints are planned so far;
+    Contract for `service-inventory`. Only the operational endpoints exist so far;
     resources are added contract-first together with their implementation.
-    Status: contract only. The service has no HTTP server yet, so none of these endpoints
-    (including `/api-docs`) is served; they describe what it will expose.
   license:
     name: MIT
     identifier: MIT
@@ -37,8 +35,7 @@ paths:
       operationId: getReadiness
       summary: Readiness probe
       description: |
-        Returns 200 when the service can handle requests: database reachable,
-        migrations applied, message broker connected. Returns 503 otherwise.
+        Returns 200 when the database is reachable, 503 otherwise.
       tags: [operations]
       security: []
       responses:
