@@ -7,8 +7,8 @@ the *Cloud Computing Services* course (RSO 2026/27, FRI UL).
 See the [architecture](https://github.com/RSOcc26/.github/blob/main/docs/architecture.md) and the
 [RSOcc26 organization](https://github.com/RSOcc26) for the other services.
 
-> **Status:** scaffold — no implementation yet. API resources and events below
-> are the planned design, not working features.
+> **Status:** runnable baseline (health, metrics, API docs, outbox, consumer).
+> API resources and events below are planned, not implemented yet.
 
 ## Responsibilities
 
@@ -30,8 +30,8 @@ from the verified tenant context ([ADR-0001](https://github.com/RSOcc26/.github/
 
 ## API
 
-The OpenAPI 3.1 contract is [`src/api/openapi.yaml`](src/api/openapi.yaml) and
-will be served at `/api-docs`. It currently defines only the operational
+The OpenAPI 3.1 contract is [`src/api/openapi.yaml`](src/api/openapi.yaml), served
+at `/api-docs`. It currently defines only the operational
 endpoints; resources are added contract-first, together with their
 implementation.
 
@@ -88,13 +88,24 @@ they come from Secrets, everything else from ConfigMaps.
 | `TENANT_CONTEXT_JWKS_URL` | yes | Where to get the gateway's public keys for verifying the tenant context |
 | `TENANT_CONTEXT_ISSUER` | yes | Expected issuer of the tenant context |
 | `TENANT_CONTEXT_AUDIENCE` | yes | Expected audience (`service-inventory`) |
+| `OUTBOX_RELAY_INTERVAL_SECONDS` | no | How often the outbox is published (default `2`) |
 
 ## Getting started
 
 Prerequisites: Node.js 24 (see `.nvmrc`), Docker, and the local stack from the
 [deploy](https://github.com/RSOcc26/deploy) repository (PostgreSQL, Kafka).
 
-_Commands will be added with the first implementation._
+```sh
+cp .env.example .env   # fill in passwords from deploy/compose/.env
+npm install
+npm start              # applies migrations, then listens on PORT
+npm test               # unit tests
+npm run migrate        # migrations only (used by the Helm migration job)
+```
+
+Consumed events are recorded in `inbox` and dispatched by `type` to the
+handlers passed to `startConsumer` in `src/server.js`. A message that fails
+three times goes to `inventory.dlt`.
 
 ## Project structure
 

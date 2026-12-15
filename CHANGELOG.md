@@ -9,3 +9,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Initial repository scaffold.
+- Runnable service: health, metrics, `/api-docs`, tenant-context verification, JSON logs.
+- Initial migration: RLS helper functions, `outbox` and `inbox` tables.
+- Outbox relay to `inventory.events`; idempotent consumer with dead-letter topic (no handlers yet).
+- Dockerfile and image publishing to GHCR.
