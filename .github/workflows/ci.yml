@@ -17,3 +17,22 @@ concurrency:
 jobs:
   checks:
     uses: RSOcc26/.github/.github/workflows/reusable-ci.yml@main
+
+  # On main only: build the image and push it to ghcr.io/rsocc26/service-inventory
+  publish:
+    needs: checks
+    if: github.event_name == 'push'
+    permissions:
+      contents: read
+      packages: write
+    uses: RSOcc26/.github/.github/workflows/reusable-publish.yml@main
+
+  deploy-dev:
+    needs: publish
+    if: needs.publish.outputs.image != ''
+    permissions:
+      contents: read
+      id-token: write
+    uses: RSOcc26/.github/.github/workflows/reusable-deploy.yml@main
+    with:
+      environment: dev
